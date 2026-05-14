@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Денис — Frontend Developer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0e0f12;
+            --panel: #141720;
+            --panel2: #10131a;
+            --text: #e8e8ea;
+            --muted: #a7aab6;
+            --muted2: #7e8394;
+            --border: rgba(255, 255, 255, 0.08);
+            --border2: rgba(255, 255, 255, 0.12);
+            --accent: #5a7dff;
+            --accent2: #ffb86b;
+            --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: radial-gradient(circle at 10% 10%, rgba(90, 125, 255, 0.08), transparent 40%),
+                radial-gradient(circle at 90% 30%, rgba(255, 184, 107, 0.06), transparent 45%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px 50px;
+        }
+
+        .hero {
+            display: grid;
+            gap: 20px;
+            padding-bottom: 34px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .name {
+            font-size: 38px;
+            margin: 0;
+            letter-spacing: 0.2px;
+            font-weight: 750;
+        }
+
+        .role {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 16px;
+            max-width: 650px;
+        }
+
+        .mini-note {
+            font-size: 13px;
+            color: var(--muted2);
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.02);
+            padding: 10px 12px;
+            border-radius: 12px;
+            max-width: 260px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 14px;
+            font-size: 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border2);
+            background: rgba(255, 255, 255, 0.02);
+            transition: 0.2s;
+            user-select: none;
+        }
+
+        .btn:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .btn.primary {
+            border: 1px solid rgba(90, 125, 255, 0.5);
+            background: rgba(90, 125, 255, 0.18);
+        }
+
+        .btn.primary:hover {
+            background: rgba(90, 125, 255, 0.26);
+        }
+
+        .btn .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        .about {
+            margin-top: 32px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .panel {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 18px;
+            box-shadow: none;
+        }
+
+        .panel h2 {
+            margin: 0 0 10px;
+            font-size: 16px;
+            letter-spacing: 0.2px;
+        }
+
+        .panel p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14.5px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .skill {
+            font-size: 12.5px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.02);
+            color: #d8dbe6;
+        }
+
+        .skill.hot {
+            border-color: rgba(255, 184, 107, 0.35);
+            background: rgba(255, 184, 107, 0.10);
+        }
+
+        .section {
+            margin-top: 44px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .section-title span {
+            font-size: 13px;
+            color: var(--muted2);
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .project {
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.02);
+            padding: 18px 18px;
+            transition: 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project:hover {
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .project::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 10%, rgba(90, 125, 255, 0.10), transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(255, 184, 107, 0.06), transparent 50%);
+            opacity: 0;
+            transition: 0.25s;
+            pointer-events: none;
+        }
+
+        .project:hover::after {
+            opacity: 1;
+        }
+
+        .project-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: flex-start;
+            position: relative;
+            z-index: 2;
+        }
+
+        .project h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 720;
+        }
+
+        .project small {
+            color: var(--muted2);
+            font-size: 12px;
+            white-space: nowrap;
+            margin-top: 4px;
+        }
+
+        .project p {
+            margin: 10px 0 14px;
+            color: var(--muted);
+            font-size: 14.5px;
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+        }
+
+        .project-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .tech span {
+            font-size: 12px;
+            padding: 5px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            color: #d7dae6;
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .link {
+            font-size: 13px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border2);
+            background: rgba(255, 255, 255, 0.02);
+            transition: 0.2s;
+        }
+
+        .link:hover {
+            border-color: rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .link.open {
+            border-color: rgba(90, 125, 255, 0.5);
+            background: rgba(90, 125, 255, 0.15);
+        }
+
+        footer {
+            margin-top: 55px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+            color: var(--muted2);
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        footer a {
+            color: #cfd4e6;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        @media (min-width: 760px) {
+            .about-grid {
+                grid-template-columns: 1.2fr 0.8fr;
+            }
+
+            .projects {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .name {
+                font-size: 30px;
+            }
+        }
+
+        .avatar {
+            width: 300px;
+            height: 300px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.03);
+            flex-shrink: 0;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page">
+
+        <header class="hero">
+            <div class="hero-top">
+                <div>
+                    <h1 class="name">Кулыев Денис Мунирович, 21 год</h1>
+                    <div class="role">
+                        Frontend-разработчик, опыт в разработке - около 1,5 лет. Пишу чистую адаптивную верстку,
+                        уверенно работаю с HTML, CSS, JavaScript и Git. Есть практический опыт с Vue и Nuxt (SSR),
+                        работал с API, формами и обработкой данных. Также знаком с React. Хочу развиваться в команде
+                        и прокачиваться на реальных задачах.
+                    </div>
+
+                    <div class="hero-actions">
+                        <a class="btn" href="https://t.me/VampCqt">
+                            Написать в телеграм
+                        </a>
+                        <a class="btn" href="mailto:vampcat0305@gmail.com">
+                            Написать на почту
+                        </a>
+                        <a class="btn" href="#projects">
+                            Смотреть проекты
+                        </a>
+                    </div>
+                </div>
+
+                <div class="avatar">
+                    <img src="./photo_2026-05-13_17-45-37 (1) (2) (1).jpg" alt="Денис" />
+                </div>
+            </div>
+
+            <div class="about">
+                <div class="about-grid">
+                    <div class="panel">
+                        <h2>Коротко обо мне</h2>
+                        Мои принципы в работе - ответственность, проактивность и открытость. Быстро обучаюсь, люблю
+                        открывать новое для себя, развиваться. На учебе участвовал в различных олимпиадах и
+                        конкурсах и занимал призовые места, в частности в командных проектах, где я выступал в роли
+                        лидера. Верю, что за софт скиллами будущее и активно работаю, над тем, чтобы прокачивать
+                        себя.
+                        </p>
+                    </div>
+
+                    <div class="panel">
+                        <h2>Стек</h2>
+                        <div class="skills">
+                            <div class="skill hot">Vue</div>
+                            <div class="skill hot">Nuxt</div>
+                            <div class="skill">JavaScript</div>
+                            <div class="skill">HTML</div>
+                            <div class="skill">CSS</div>
+                            <div class="skill">Git</div>
+                            <div class="skill">Figma</div>
+                            <div class="skill">REST API</div>
+                        </div>
+
+                        <p style="margin-top: 14px;">
+                            Также знаком с React и Laravel (базово), работал с Bitrix и Vue-проектами.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="section" id="projects">
+            <div class="section-title">
+                <h2>Проекты</h2>
+                <span>то, что можно открыть и посмотреть</span>
+            </div>
+
+            <div class="projects">
+
+                <article class="project">
+                    <div class="project-head">
+                        <h3>Horizon Explorers</h3>
+                        <small>многостраничник</small>
+                    </div>
+
+                    <p>
+                        Небольшой сайт про туры и путешествия. Сделал акцент на визуале, аккуратной сетке и адаптиве.
+                        Добавил интерактивные элементы и постарался сделать дизайн “легким”, как у реальных
+                        туристических сервисов.
+                    </p>
+
+                    <div class="project-footer">
+                        <div class="tech">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JS</span>
+                        </div>
+
+                        <div class="links">
+                            <a class="link open" href="https://vampcqt.github.io/Horizon-Explorers/"
+                                target="_blank">Открыть</a>
+
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <div class="project-head">
+                        <h3>Лапки</h3>
+                        <small>многостраничник</small>
+                    </div>
+
+                    <p>
+                        Сайт про передержку домашних животных. Реализовал несколько блоков с услугами, преимуществами и
+                        формой заявки.
+                        Делал проект так, чтобы он выглядел как настоящий коммерческий сайт: чистая верстка, адаптив и
+                        приятный UI.
+                    </p>
+
+                    <div class="project-footer">
+                        <div class="tech">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JS</span>
+                        </div>
+
+                        <div class="links">
+                            <a class="link open" href="https://vampcqt.github.io/lapki_ready/"
+                                target="_blank">Открыть</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <div class="project-head">
+                        <h3>УютСтрой</h3>
+                        <small>многостраничник</small>
+                    </div>
+
+                    <p>
+                        Многостраничный сайт для жилого комплекса «Престиж». Сделал страницы с описанием ЖК,
+                        преимуществами, каталогом и контактами.
+                        Старался держать строгий стиль, ровную верстку и структуру, которую легко дополнять новыми
+                        секциями.
+                    </p>
+
+                    <div class="project-footer">
+                        <div class="tech">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JS</span>
+                        </div>
+
+                        <div class="links">
+                            <a class="link open" href="https://vampcqt.github.io/Stroy/" target="_blank">Открыть</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <footer>
+            <div>© Кулыев Денис, 2026</div>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
